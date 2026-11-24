@@ -614,5 +614,17 @@
     "facebook_post_id": "1164945550041796_122148415911386783",
     "published_at": "2026-11-24T04:34:18.139504+05:00",
     "mode": "published"
+  },
+  {
+    "title": "The Hosting Dilemma: Managed Infrastructure vs. Client Ownership",
+    "topic": "Client Web Hosting and Agency Infrastructure Strategy",
+    "category": "engagement",
+    "slot": "evening",
+    "run_date": "2026-11-25",
+    "dedupe_key": "b05c8eb3cc1baf5b19bb",
+    "linkedin_post_id": "urn:li:share:7531116457498337280",
+    "facebook_post_id": "1164945550041796_122148636555386783",
+    "published_at": "2026-11-25T03:08:10.006003+05:00",
+    "mode": "published"
   }
 ]
