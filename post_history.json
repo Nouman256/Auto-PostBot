@@ -662,5 +662,17 @@
     "facebook_post_id": "1164945550041796_122149069005386783",
     "published_at": "2026-11-27T02:11:20.358775+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Consolidating Multi-Entity Schema via JSON-LD @graph",
+    "topic": "JSON-LD Structured Data Architecture and Entity Graph Modeling",
+    "category": "engagement",
+    "slot": "evening",
+    "run_date": "2026-11-28",
+    "dedupe_key": "1572d146bbfe324bcf1d",
+    "linkedin_post_id": "urn:li:share:7532184771179913217",
+    "facebook_post_id": "1164945550041796_122149301205386783",
+    "published_at": "2026-11-28T01:53:16.432063+05:00",
+    "mode": "published"
   }
 ]
