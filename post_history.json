@@ -674,5 +674,17 @@
     "facebook_post_id": "1164945550041796_122149301205386783",
     "published_at": "2026-11-28T01:53:16.432063+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Preventing Font Swap Shifts with CSS size-adjust",
+    "topic": "CSS Font Metric Overrides and Cumulative Layout Shift (CLS)",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-11-28",
+    "dedupe_key": "16a44d1afa74f72d95e5",
+    "linkedin_post_id": "urn:li:share:7532473196789526528",
+    "facebook_post_id": "1164945550041796_122149464345386783",
+    "published_at": "2026-11-28T20:59:21.339372+05:00",
+    "mode": "published"
   }
 ]
