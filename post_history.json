@@ -698,5 +698,17 @@
     "facebook_post_id": "1164945550041796_122149499787386783",
     "published_at": "2026-11-29T00:43:04.259104+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Securing Pre-Production Environments with HTTP X-Robots-Tag",
+    "topic": "Technical SEO and Environment Indexation",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-11-29",
+    "dedupe_key": "7770ba45b6108554d6f0",
+    "linkedin_post_id": "urn:li:share:7532836719516082176",
+    "facebook_post_id": "1164945550041796_122149696827386783",
+    "published_at": "2026-11-29T21:03:55.114283+05:00",
+    "mode": "published"
   }
 ]
