@@ -722,5 +722,17 @@
     "facebook_post_id": "1164945550041796_122149750893386783",
     "published_at": "2026-11-30T01:12:06.422853+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Self-Canonicalizing Paginated Series to Prevent Content Loss",
+    "topic": "Technical SEO and Pagination Architecture",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-12-04",
+    "dedupe_key": "c2118ab2084a059bafc2",
+    "linkedin_post_id": "urn:li:share:7534641221370187777",
+    "facebook_post_id": "1164945550041796_122150798259386783",
+    "published_at": "2026-12-04T20:34:19.762712+05:00",
+    "mode": "published"
   }
 ]
