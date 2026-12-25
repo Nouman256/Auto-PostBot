@@ -64,7 +64,7 @@ Create distinct versions for LinkedIn and Facebook.
 LinkedIn should be professional and informative.
 Facebook should be conversational and concise.
 
-Create separate image headlines and subheadings for both platforms.
+Create separate image headlines and subheadings for both platforms. Professional quality requirements: LinkedIn caption must be 120-180 words and Facebook caption 60-110 words. Start with a strong hook in the first line. Include one specific practical framework or tip, not generic AI advice. Use short paragraphs with line breaks. Use no emojis or very few on LinkedIn, and at most 2 emojis on Facebook. End with a natural CTA such as a discussion question or inviting readers to message TechVision Digital, but do not make every post a sales pitch. Image headlines must be at most 6 words and image subheadings at most 10 words. Never invent statistics, case studies, or guarantees.
 """,
 
     "evening": """
@@ -96,7 +96,7 @@ Create distinct versions for LinkedIn and Facebook.
 LinkedIn should be professional and discussion-led.
 Facebook should be warmer, shorter, and more casual.
 
-Create separate image headlines and subheadings for both platforms.
+Create separate image headlines and subheadings for both platforms. Professional quality requirements: LinkedIn caption must be 120-180 words and Facebook caption 60-110 words. Start with a strong hook in the first line. Include one specific practical framework or tip, not generic AI advice. Use short paragraphs with line breaks. Use no emojis or very few on LinkedIn, and at most 2 emojis on Facebook. End with a natural CTA such as a discussion question or inviting readers to message TechVision Digital, but do not make every post a sales pitch. Image headlines must be at most 6 words and image subheadings at most 10 words. Never invent statistics, case studies, or guarantees.
 """
 }
 
@@ -279,11 +279,11 @@ Return ONLY one valid JSON object using this exact structure:
   "image_headline": "LinkedIn image headline",
   "image_subheading": "LinkedIn image subheading",
   "facebook_image_headline": "Facebook image headline",
-  "facebook_image_subheading": "Facebook image subheading"
+  "facebook_image_subheading": "Facebook image subheading", "image_scene": "One-sentence visual scene description for a professional poster image, no text in the scene description"
 }
 
 Rules:
-- All nine fields must be strings.
+- All ten fields must be strings.
 - Do not wrap the JSON in Markdown.
 - Keep image headlines short and readable.
 - Make LinkedIn and Facebook captions meaningfully different.
@@ -306,7 +306,7 @@ Rules:
         "image_headline",
         "image_subheading",
         "facebook_image_headline",
-        "facebook_image_subheading",
+        "facebook_image_subheading", "image_scene",
     ]
 
     for field in required_fields:
