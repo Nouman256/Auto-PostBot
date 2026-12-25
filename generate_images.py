@@ -18,6 +18,9 @@ API_KEY = os.getenv('GEMINI_API_KEY', '').strip()
 FONT_DIRS = [Path('/usr/share/fonts/truetype/dejavu'), Path('/usr/share/fonts/truetype/liberation2')]
 FONT_DIR = next((p for p in FONT_DIRS if p.exists()), FONT_DIRS[0])
 PALETTE = {'technical': ('#67D7FF', '#132239', 'TECHVISION / TECH INSIGHTS'), 'engagement': ('#FFC66D', '#24203A', 'TECHVISION / COMMUNITY')}
+QUEUE_DIR = Path('images/queue')
+USED_FILE = Path('images/used.json')
+QUEUE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp'}
 
 def font(size, bold=False):
     names = ['DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf', 'LiberationSans-Bold.ttf' if bold else 'LiberationSans-Regular.ttf']
@@ -76,6 +79,75 @@ def make(post, platform, index):
     safe = ''.join(c if c.isalnum() else '_' for c in post['title'].lower())[:30].strip('_')
     path = OUT / f"{post['run_date']}_{post['slot']}_{index}_{platform}_{safe}.png"; im.save(path, optimize=True); return str(path)
 
+def used_queue_names():
+    try:
+        data = json.loads(USED_FILE.read_text(encoding='utf-8')) if USED_FILE.exists() else []
+    except (ValueError, OSError):
+        data = []
+    names = set()
+    if isinstance(data, list):
+        for item in data:
+            if isinstance(item, dict) and item.get('file'):
+                names.add(item['file'])
+            elif isinstance(item, str):
+                names.add(item)
+    return names
+
+def pick_queue_image(post):
+    """Next unused manually-made image from images/queue, preferring the post category."""
+    if not QUEUE_DIR.is_dir():
+        return None, 0
+    used = used_queue_names()
+    files = sorted(f for f in QUEUE_DIR.iterdir() if f.is_file() and f.suffix.lower() in QUEUE_EXTENSIONS and f.name not in used)
+    if not files:
+        return None, 0
+    category = post.get('category', '')
+    preferred = [f for f in files if f.name.lower().startswith(category + '_')]
+    return (preferred[0] if preferred else files[0]), len(files)
+
+def queue_image(post, platform, index, source):
+    """Overlay headline, subheading and branding on a manually-made queue image."""
+    is_li = platform == 'linkedin'
+    headline = post['image_headline' if is_li else 'facebook_image_headline'].strip()
+    sub = post['image_subheading' if is_li else 'facebook_image_subheading'].strip()
+    accent = PALETTE[post['category']][0]
+    im = Image.open(source).convert('RGB')
+    side = min(im.width, im.height)
+    left = (im.width - side) // 2; top = (im.height - side) // 2
+    im = im.crop((left, top, left + side, top + side)).resize((SIZE, SIZE))
+    # Dark gradient over the lower half so overlay text stays readable on any scene.
+    overlay = Image.new('L', (1, SIZE), 0)
+    for y in range(SIZE):
+        overlay.putpixel((0, y), 0 if y < 520 else min(225, int((y - 520) / 560 * 225)))
+    shade = Image.new('RGB', (SIZE, SIZE), (4, 10, 22))
+    im = Image.composite(shade, im, overlay.resize((SIZE, SIZE)))
+    d = ImageDraw.Draw(im)
+    # Brand pill, top-left
+    brand = 'TechVision Digital'
+    bf = font(30, True)
+    bw = d.textbbox((0, 0), brand, font=bf)[2]
+    d.rounded_rectangle((56, 52, 56 + bw + 84, 52 + 62), radius=31, fill=(6, 18, 34), outline=accent, width=2)
+    d.ellipse((82, 74, 100, 92), fill=accent)
+    d.text((114, 66), brand, font=bf, fill='#FFFFFF')
+    # Headline + subheading, bottom-left
+    size = 66; lines = wrap(d, headline, 950, size, True)
+    while len(lines) > 3 and size > 40:
+        size -= 4; lines = wrap(d, headline, 950, size, True)
+    sub_lines = wrap(d, sub, 940, 30)[:2]
+    block_h = len(lines) * (size + 14) + 18 + len(sub_lines) * 40
+    y = SIZE - 64 - block_h
+    d.rounded_rectangle((56, y + 6, 66, y + block_h - 6), radius=5, fill=accent)
+    for line in lines:
+        d.text((92, y), line, font=font(size, True), fill='#FFFFFF'); y += size + 14
+    y += 10
+    for line in sub_lines:
+        d.text((92, y), line, font=font(30), fill='#D9E4F0'); y += 40
+    safe = ''.join(c if c.isalnum() else '_' for c in post['title'].lower())[:30].strip('_')
+    path = OUT / f"{post['run_date']}_{post['slot']}_{index}_{platform}_{safe}.png"
+    im.save(path, optimize=True)
+    print(f'Manual queue image used for {platform}: {source.name} -> {path}')
+    return str(path)
+
 def ai_image(post, platform, index):
     is_li = platform == 'linkedin'
     headline = post['image_headline' if is_li else 'facebook_image_headline'].strip()
@@ -117,7 +189,12 @@ def ai_image(post, platform, index):
     print(f'Professional AI image generated for {platform}: {path} (model {IMAGE_MODEL})')
     return str(path)
 
-def make_professional(post, platform, index):
+def make_professional(post, platform, index, queue_source=None):
+    if queue_source is not None:
+        try:
+            return queue_image(post, platform, index, queue_source)
+        except Exception as error:
+            print(f'Queue image failed for {platform}, trying AI/template fallback: {error}')
     if genai is not None and types is not None and API_KEY:
         try:
             return ai_image(post, platform, index)
@@ -131,7 +208,16 @@ def main():
     p = Path('generated_posts.json'); posts = json.loads(p.read_text(encoding='utf-8'))
     if len(posts) != 1: raise ValueError('Expected exactly one post concept per scheduled run')
     for i, post in enumerate(posts, 1):
-        post['image_path'] = make_professional(post, 'linkedin', i); post['facebook_image_path'] = make_professional(post, 'facebook', i)
+        queue_source, queue_left = pick_queue_image(post)
+        if queue_source is not None:
+            post['queue_image'] = queue_source.name
+            print(f"Manual image queue: using {queue_source.name}; {queue_left - 1} unused image(s) will remain after this post.")
+            if queue_left - 1 <= 10:
+                print('WARNING: manual image queue is running low. Add more images to images/queue soon.')
+        else:
+            post['queue_image'] = ''
+            print('Manual image queue is empty; using AI/template fallback. Add images to images/queue.')
+        post['image_path'] = make_professional(post, 'linkedin', i, queue_source); post['facebook_image_path'] = make_professional(post, 'facebook', i, queue_source)
         print('LinkedIn image:', post['image_path']); print('Facebook image:', post['facebook_image_path'])
     p.write_text(json.dumps(posts, ensure_ascii=False, indent=2), encoding='utf-8')
 
