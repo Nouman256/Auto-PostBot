@@ -818,5 +818,17 @@
     "facebook_post_id": "1164945550041796_122155138731386783",
     "published_at": "2026-12-25T19:29:54.715309+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Accelerating Asset Discovery with HTTP 103 Early Hints",
+    "topic": "Web Performance and Server Architecture",
+    "category": "engagement",
+    "slot": "evening",
+    "run_date": "2026-12-25",
+    "dedupe_key": "cd9ea80b3cf4b931cb35",
+    "linkedin_post_id": "",
+    "facebook_post_id": "1164945550041796_122155187991386783",
+    "published_at": "2026-12-25T23:31:16.185768+05:00",
+    "mode": "published"
   }
 ]
