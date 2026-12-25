@@ -794,5 +794,17 @@
     "facebook_post_id": "1164945550041796_122151245127386783",
     "published_at": "2026-12-07T01:03:54.731525+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Applying Cache-Control Immutable to Versioned Static Assets",
+    "topic": "HTTP Caching and Static Asset Delivery",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-12-25",
+    "dedupe_key": "5aa191b7c4d4024586f2",
+    "linkedin_post_id": "",
+    "facebook_post_id": "",
+    "published_at": "2026-12-25T12:47:02.356160+05:00",
+    "mode": "dry_run"
   }
 ]
