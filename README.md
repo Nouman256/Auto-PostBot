@@ -50,4 +50,4 @@ Scheduled runs publish live only when both repository variables are `true`. Manu
 - GitHub scheduled jobs can start late; cron times are targets, not exact guarantees.
 - The code records history after publisher steps. A crash after a platform accepts a post but before history is saved can still require checking the platform before retrying.
 - LinkedIn and Meta API access, scopes, permissions, tokens, and supported API versions depend on your apps/accounts.
-- `post_history.json` must be writable by the GitHub Actions bot; workflow permissions are set to `contents: write`.
+- `post_history.json` must be writable by the GitHub Actions bot; workflow permissions are set to `contents: write`. Professional AI images are generated with the Gemini image model (changeable via the `GEMINI_IMAGE_MODEL` variable); if AI image generation fails, the Pillow template is used as a fallback. LinkedIn access tokens expire in about 60 days, so generate a new token and update the `LINKEDIN_ACCESS_TOKEN` secret before it expires.
