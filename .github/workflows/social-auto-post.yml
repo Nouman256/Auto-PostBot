@@ -67,10 +67,25 @@ jobs:
           echo "Model: $GEMINI_MODEL"
           echo "LinkedIn publishing enabled: $PUBLISH_LINKEDIN"
           echo "Facebook publishing enabled: $PUBLISH_FACEBOOK"
+      - name: Stop if this slot was already published today
+        run: |
+          python <<'PY'
+          import json
+          import os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          history_path = Path("post_history.json")
+          history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else []
+          today = datetime.now(ZoneInfo("Asia/Karachi")).date().isoformat()
+          slot = os.environ["POST_SLOT"]
+          duplicates = [item for item in history if item.get("run_date") == today and item.get("slot") == slot and (item.get("linkedin_post_id") or item.get("facebook_post_id"))]
+          if duplicates:
+              raise SystemExit(f"{slot} slot already has a published post for {today}; stopping to prevent a duplicate.")
+          print(f"No published {slot} post found for {today}; continuing.")
+          PY
       - name: Generate post text
         run: python generate_posts.py
-      - name: Check for duplicate slot today
-        run: python check_duplicate.py
       - name: Generate images
         run: python generate_images.py
       - name: Validate and preview content
