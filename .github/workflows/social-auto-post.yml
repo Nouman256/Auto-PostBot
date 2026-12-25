@@ -138,7 +138,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add post_history.json
+          git add post_history.json images/used.json
           if git diff --cached --quiet; then
             echo "No history changes to commit."
           else
