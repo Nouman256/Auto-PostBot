@@ -806,5 +806,17 @@
     "facebook_post_id": "",
     "published_at": "2026-12-25T12:47:02.356160+05:00",
     "mode": "dry_run"
+  },
+  {
+    "title": "The Maintenance Dilemma: Proactive Care Retainers vs. Reactive On-Demand Support",
+    "topic": "Website Maintenance Retainers and Post-Launch Client Support Strategy",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-12-25",
+    "dedupe_key": "8f0a03ac13039e25762e",
+    "linkedin_post_id": "",
+    "facebook_post_id": "1164945550041796_122155138731386783",
+    "published_at": "2026-12-25T19:29:54.715309+05:00",
+    "mode": "published"
   }
 ]
