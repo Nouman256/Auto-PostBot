@@ -854,5 +854,17 @@
     "facebook_post_id": "1164945550041796_122155292469386783",
     "published_at": "2026-12-26T12:20:37.449467+05:00",
     "mode": "published"
+  },
+  {
+    "title": "The Client Access Dilemma: Admin Rights vs. Restricted Roles",
+    "topic": "WordPress User Roles and Agency Site Governance",
+    "category": "engagement",
+    "slot": "evening",
+    "run_date": "2026-12-26",
+    "dedupe_key": "65e927c4480646930746",
+    "linkedin_post_id": "",
+    "facebook_post_id": "1164945550041796_122155294575386783",
+    "published_at": "2026-12-26T12:44:15.107120+05:00",
+    "mode": "published"
   }
 ]
