@@ -830,5 +830,17 @@
     "facebook_post_id": "1164945550041796_122155187991386783",
     "published_at": "2026-12-25T23:31:16.185768+05:00",
     "mode": "published"
+  },
+  {
+    "title": "The Content Bottleneck Dilemma: In-House Copywriting vs. Client Assets",
+    "topic": "Website Content Workflows and Project Delivery Management",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-12-26",
+    "dedupe_key": "b2bdbd499457121681b2",
+    "linkedin_post_id": "",
+    "facebook_post_id": "",
+    "published_at": "2026-12-26T12:15:16.702800+05:00",
+    "mode": "dry_run"
   }
 ]
