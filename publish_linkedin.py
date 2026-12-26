@@ -10,7 +10,7 @@ def check(r,action):
         except ValueError: msg=r.text[:250]
         raise RuntimeError(f'{action} failed: HTTP {r.status_code} - {msg}')
 def author_urn():
-    r=requests.get(f'{API}/v2/userinfo',headers={'Authorization':f'Bearer {TOKEN}','Accept':'application/json'},timeout=30); check(r,'LinkedIn authentication')
+    r=requests.get(f'{API}/v2/userinfo',headers=HEADERS,timeout=30); check(r,'LinkedIn authentication')
     sub=r.json().get('sub')
     if not sub: raise RuntimeError('LinkedIn member ID missing')
     return f'urn:li:person:{sub}'
