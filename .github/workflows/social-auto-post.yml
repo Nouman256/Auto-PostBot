@@ -86,6 +86,14 @@ jobs:
           PY
       - name: Generate post text
         run: python generate_posts.py
+      - name: Extract queue images zip if present
+        run: |
+          if ls images/queue/*.zip >/dev/null 2>&1; then
+            unzip -o images/queue/*.zip -d images/queue
+            echo "Queue images extracted: $(ls images/queue/*.jpg 2>/dev/null | wc -l)"
+          else
+            echo "No queue zip found; using loose queue images if any."
+          fi
       - name: Generate images
         run: python generate_images.py
       - name: Validate and preview content
