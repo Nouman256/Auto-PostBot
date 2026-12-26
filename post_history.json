@@ -842,5 +842,17 @@
     "facebook_post_id": "",
     "published_at": "2026-12-26T12:15:16.702800+05:00",
     "mode": "dry_run"
+  },
+  {
+    "title": "Prioritizing Hero Assets with fetchpriority for Faster LCP",
+    "topic": "Web Performance and Core Web Vitals Optimization",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-12-26",
+    "dedupe_key": "9386a25669ab960dcbd0",
+    "linkedin_post_id": "",
+    "facebook_post_id": "1164945550041796_122155292469386783",
+    "published_at": "2026-12-26T12:20:37.449467+05:00",
+    "mode": "published"
   }
 ]
