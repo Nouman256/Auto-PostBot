@@ -866,5 +866,17 @@
     "facebook_post_id": "1164945550041796_122155294575386783",
     "published_at": "2026-12-26T12:44:15.107120+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Optimizing Third-Party Latency with Preconnect and DNS-Prefetch",
+    "topic": "Web Performance and Resource Hints",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-12-27",
+    "dedupe_key": "274e54bf3b280519343d",
+    "linkedin_post_id": "urn:li:share:7542957489047121920",
+    "facebook_post_id": "1164945550041796_122155585737386783",
+    "published_at": "2026-12-27T19:20:13.115500+05:00",
+    "mode": "published"
   }
 ]
