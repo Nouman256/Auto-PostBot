@@ -890,5 +890,17 @@
     "facebook_post_id": "1164945550041796_122155643589386783",
     "published_at": "2026-12-27T22:57:49.333926+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Replacing JavaScript Sliders with CSS Scroll Snap",
+    "topic": "Front-End Performance and Web Standards",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-12-28",
+    "dedupe_key": "af8a9a229c9c1d8e26e6",
+    "linkedin_post_id": "urn:li:share:7543366881563467776",
+    "facebook_post_id": "1164945550041796_122155912917386783",
+    "published_at": "2026-12-28T22:26:58.654235+05:00",
+    "mode": "published"
   }
 ]
