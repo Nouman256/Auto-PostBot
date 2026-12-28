@@ -902,5 +902,17 @@
     "facebook_post_id": "1164945550041796_122155912917386783",
     "published_at": "2026-12-28T22:26:58.654235+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Optimizing WordPress Database Loads with Persistent Object Caching",
+    "topic": "WordPress Database Performance and Persistent Object Caching",
+    "category": "engagement",
+    "slot": "evening",
+    "run_date": "2026-12-29",
+    "dedupe_key": "d8cfb7fddc4b71dc5f40",
+    "linkedin_post_id": "urn:li:share:7543439226797961217",
+    "facebook_post_id": "1164945550041796_122155967397386783",
+    "published_at": "2026-12-29T03:14:28.029966+05:00",
+    "mode": "published"
   }
 ]
