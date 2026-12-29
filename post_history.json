@@ -926,5 +926,17 @@
     "facebook_post_id": "1164945550041796_122156125557386783",
     "published_at": "2026-12-29T20:41:03.701424+05:00",
     "mode": "published"
+  },
+  {
+    "title": "The Staging Feedback Dilemma: Visual Commenting Tools vs. Centralized Spreadsheets",
+    "topic": "Agency QA Workflows and Client Feedback Management",
+    "category": "engagement",
+    "slot": "evening",
+    "run_date": "2026-12-30",
+    "dedupe_key": "e802eb13cf32e16ecb86",
+    "linkedin_post_id": "urn:li:share:7543763964728475648",
+    "facebook_post_id": "1164945550041796_122156181789386783",
+    "published_at": "2026-12-30T00:44:50.402992+05:00",
+    "mode": "published"
   }
 ]
