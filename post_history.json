@@ -914,5 +914,17 @@
     "facebook_post_id": "1164945550041796_122155967397386783",
     "published_at": "2026-12-29T03:14:28.029966+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Accelerating Page Transitions with the Speculation Rules API",
+    "topic": "Speculation Rules API and Next-Generation Prerendering",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2026-12-29",
+    "dedupe_key": "1aaf5ba1d1684e053b4f",
+    "linkedin_post_id": "urn:li:share:7543702614560133120",
+    "facebook_post_id": "1164945550041796_122156125557386783",
+    "published_at": "2026-12-29T20:41:03.701424+05:00",
+    "mode": "published"
   }
 ]
