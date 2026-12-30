@@ -950,5 +950,17 @@
     "facebook_post_id": "1164945550041796_122156343927386783",
     "published_at": "2026-12-30T19:58:31.557735+05:00",
     "mode": "published"
+  },
+  {
+    "title": "The Communication Dilemma: Shared Slack Channels vs. Structured Support Tickets",
+    "topic": "Client Communication Channels and Agency Boundary Management",
+    "category": "engagement",
+    "slot": "evening",
+    "run_date": "2026-12-31",
+    "dedupe_key": "1372c533dfe68d381bb3",
+    "linkedin_post_id": "urn:li:share:7544118454103216128",
+    "facebook_post_id": "1164945550041796_122156393535386783",
+    "published_at": "2026-12-31T00:13:29.184679+05:00",
+    "mode": "published"
   }
 ]
