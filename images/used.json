@@ -46,5 +46,11 @@
     "used_at": "2026-12-30T00:44:50.402992+05:00",
     "slot": "evening",
     "run_date": "2026-12-30"
+  },
+  {
+    "file": "technical_005_online_store.jpg",
+    "used_at": "2026-12-30T19:58:31.557735+05:00",
+    "slot": "noon",
+    "run_date": "2026-12-30"
   }
 ]
