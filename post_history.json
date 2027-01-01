@@ -986,5 +986,17 @@
     "facebook_post_id": "1164945550041796_122156636217386783",
     "published_at": "2027-01-01T00:38:39.521826+05:00",
     "mode": "published"
+  },
+  {
+    "title": "Optimizing Interaction to Next Paint via scheduler.yield()",
+    "topic": "Core Web Vitals and Main Thread Optimization",
+    "category": "technical",
+    "slot": "noon",
+    "run_date": "2027-01-01",
+    "dedupe_key": "ce438f051c8062f69ddb",
+    "linkedin_post_id": "urn:li:share:7544787972039213057",
+    "facebook_post_id": "1164945550041796_122156817477386783",
+    "published_at": "2027-01-01T20:33:52.346266+05:00",
+    "mode": "published"
   }
 ]
